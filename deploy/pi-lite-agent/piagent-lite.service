@@ -1,0 +1,20 @@
+[Unit]
+Description=PiAgent Lite local Raspberry Pi ops agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/piagent-lite
+Environment=PIAGENT_ENV=/opt/piagent-lite/.env
+ExecStart=/usr/bin/python3 /opt/piagent-lite/pi_lite_agent.py
+Restart=on-failure
+RestartSec=5
+User=piagent
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/opt/piagent-lite
+
+[Install]
+WantedBy=multi-user.target

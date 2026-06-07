@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PiAgent Console</title>
+    <link rel="stylesheet" href="/ui-static/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">P</div>
+          <div>
+            <h1>PiAgent</h1>
+            <p>Local Agent Console</p>
+          </div>
+        </div>
+
+        <section class="panel connection-panel">
+          <div class="panel-title">
+            <span>连接</span>
+            <span id="connectionState" class="status-dot is-idle"></span>
+          </div>
+          <label class="field">
+            <span>AgentOS 地址</span>
+            <input id="baseUrlInput" autocomplete="off" spellcheck="false" />
+          </label>
+          <div class="button-row">
+            <button id="connectButton" class="button primary" type="button">连接</button>
+            <button id="sameOriginButton" class="button ghost" type="button">同源</button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-title">
+            <span>Agent</span>
+            <span id="agentCount" class="count">0</span>
+          </div>
+          <div id="agentList" class="agent-list"></div>
+        </section>
+
+        <section class="panel compact">
+          <div class="panel-title">
+            <span>会话</span>
+          </div>
+          <label class="field">
+            <span>User ID</span>
+            <input id="userIdInput" autocomplete="off" spellcheck="false" />
+          </label>
+          <label class="field">
+            <span>Session ID</span>
+            <input id="sessionIdInput" autocomplete="off" spellcheck="false" />
+          </label>
+          <div class="button-row">
+            <button id="newSessionButton" class="button ghost" type="button">新会话</button>
+            <button id="clearButton" class="button ghost" type="button">清屏</button>
+          </div>
+        </section>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p id="eyebrow" class="eyebrow">未连接</p>
+            <h2 id="activeAgentName">选择一个 Agent</h2>
+          </div>
+          <div class="top-actions">
+            <a id="docsLink" class="icon-link" href="/docs" target="_blank" rel="noreferrer">Docs</a>
+            <button id="stopButton" class="icon-button" type="button" disabled title="停止生成">Stop</button>
+          </div>
+        </header>
+
+        <section id="messages" class="messages" aria-live="polite">
+          <div class="empty-state">
+            <div class="empty-card">
+              <span class="empty-kicker">PiAgent Console</span>
+              <h3>和树莓派上的本地 Agent 直接对话</h3>
+              <p>连接后选择 Agent，消息会发送到 Agno AgentOS 的运行接口。</p>
+            </div>
+          </div>
+        </section>
+
+        <form id="composer" class="composer">
+          <textarea
+            id="messageInput"
+            rows="1"
+            placeholder="输入消息，Shift + Enter 换行"
+            disabled
+          ></textarea>
+          <button id="sendButton" class="send-button" type="submit" disabled>发送</button>
+        </form>
+      </main>
+    </div>
+
+    <script src="/ui-static/app.js"></script>
+  </body>
+</html>

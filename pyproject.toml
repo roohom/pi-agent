@@ -1,0 +1,42 @@
+[project]
+name = "pi-agent"
+version = "0.1.0"
+description = "A lightweight local operations AI agent for Raspberry Pi."
+requires-python = ">=3.11,<4"
+readme = "README.md"
+license = { file = "LICENSE" }
+dependencies = [
+  "agno[os]",
+  "openai",
+  "python-dotenv",
+  "sqlalchemy",
+]
+
+[project.scripts]
+pi-agent = "app.cli:main"
+
+[project.optional-dependencies]
+dev = [
+  "mypy",
+  "pytest",
+  "ruff",
+]
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["agents*", "app*"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.mypy]
+check_untyped_defs = true
+no_implicit_optional = true
+warn_unused_configs = true
+
+[[tool.mypy.overrides]]
+module = ["agno.*"]
+ignore_missing_imports = true

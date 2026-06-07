@@ -1,0 +1,55 @@
+{
+  "network": {
+    "name": "home-lab",
+    "cidr": "192.168.1.0/24",
+    "notes": "Example only. Copy to config/home_lab.local.json for real local details."
+  },
+  "nodes": [
+    {
+      "id": "local-dev",
+      "role": "development",
+      "hostname": "local-dev",
+      "address": "127.0.0.1",
+      "os": "macOS or Linux",
+      "runtime": "python-venv",
+      "planned_services": ["AgentOS", "SQLite"],
+      "status": "ready"
+    },
+    {
+      "id": "lan-234",
+      "role": "lan-hub",
+      "hostname": "agent-hub",
+      "address": "192.168.1.234",
+      "os": "Linux",
+      "runtime": "docker-compose",
+      "planned_services": ["AgentOS", "PostgreSQL", "reverse-proxy"],
+      "status": "planned"
+    },
+    {
+      "id": "pi-a",
+      "role": "edge-worker",
+      "hostname": "pi-a",
+      "address": "192.168.1.241",
+      "os": "Raspberry Pi OS 64-bit",
+      "runtime": "docker-compose",
+      "planned_services": ["worker-agent"],
+      "status": "planned"
+    },
+    {
+      "id": "pi-b",
+      "role": "edge-worker",
+      "hostname": "pi-b",
+      "address": "192.168.1.242",
+      "os": "Raspberry Pi OS 64-bit",
+      "runtime": "docker-compose",
+      "planned_services": ["worker-agent"],
+      "status": "planned"
+    }
+  ],
+  "security_baseline": [
+    "Keep model API keys in .env or machine environment variables.",
+    "Do not expose AgentOS to the LAN without authentication.",
+    "Use SSH key login for LAN machines and Raspberry Pi nodes.",
+    "Keep local inventory files out of Git when they include real host details."
+  ]
+}
